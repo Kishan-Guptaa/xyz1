@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('plans', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('category'); // health, vehicle, travel, home, life
+            $table->integer('premium'); // monthly or yearly premium in INR
+            $table->integer('coverage'); // sum assured in INR
+            $table->decimal('claim_ratio', 5, 2); // e.g. 98.7
+            $table->text('benefits'); // comma-separated or JSON list of benefits
+            $table->string('icon'); // icon identifier
             $table->timestamps();
         });
     }
